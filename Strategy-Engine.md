@@ -18,6 +18,10 @@ inconclusive, or uncertainty-unavailable. About one second locally for
 a 100-simulation comparison. Outputs carry no best/recommended/optimal
 labels — by contract, in schemas, responses, and UI copy alike.
 
+![Three candidate strategy branches leaving one starting gate while a referee records a paired verdict on a checklist](assets/illustrations/strategy-comparison.png)
+
+*Same start, several candidates, one careful comparison.*
+
 ## Two live API families (both intentional)
 
 - **Strategy 2.0 / V3 engine** (`POST /v2/strategies/compare-v3`) is

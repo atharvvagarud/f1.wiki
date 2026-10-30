@@ -39,6 +39,10 @@ primary; Top-k summaries are reported alongside, never alone.
 - Selection followed frozen verdicts per stage; the serving champion was
   never promoted on vibes.
 
+![Two unlabeled model boxes weighed on balance scales over one shared tray of identical frozen test folds, keeping one champion](assets/illustrations/model-comparison.png)
+
+*Identical frozen conditions decide one champion.*
+
 ## The frozen champion
 
 LogisticRegression (C=0.01, lbfgs) on ALL_84 RAW — retained as champion

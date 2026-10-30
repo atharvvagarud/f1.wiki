@@ -22,6 +22,10 @@ state); a 10,000-trial run completes in about 16.5 s on local
 container infrastructure. Deterministic seeds make every run exactly
 reproducible.
 
+![One observed race state fanned into thousands of stochastic continuations settling into uneven outcome-frequency bars](assets/illustrations/monte-carlo-branching.png)
+
+*One state fans out; only frequencies come back.*
+
 ## Output interpretation
 
 Simulation outputs are **simulated outcome frequencies under modeled

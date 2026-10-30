@@ -29,6 +29,10 @@ Concrete example: for a lap-10 prediction, a rival's lap-10 time — recorded
 seconds after our driver's lap-10 end — is future information and is
 excluded; only laps completed at or before T are visible.
 
+![A gate at lap T on a race timeline: past information flows through as allowed while future information piles up blocked](assets/illustrations/temporal-safety.png)
+
+*At lap T, the past passes the gate; the future never does.*
+
 ## Features and registry
 
 84 predictive features (set v8) span pace, gaps, rates and momentum,

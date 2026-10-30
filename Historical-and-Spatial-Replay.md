@@ -50,6 +50,10 @@ Replay draws a hard line it never blurs:
   cached predictions, timelines: computed views over the facts, each
   with stated contracts and limitations.
 
+![A scrubber cart riding a solid recorded circuit loop while its rider points at tinted blue model-overlay panels](assets/illustrations/historical-replay.png)
+
+*Solid track, recorded; tinted panels, derived — never mixed.*
+
 ## Role in validation and analysis
 
 Replay is where the platform's claims become inspectable: every

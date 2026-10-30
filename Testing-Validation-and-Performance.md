@@ -31,6 +31,10 @@ evidence-backed manifest and still run in Tier-3. (Note the counting
 carefully: 1,087 manifest *entries* deselect 1,092 pytest *items*,
 because a few entries cover parametrizations.)
 
+![A small source-CI door admitting a thin test subset and a tall full-science door admitting the whole stack beside a corpus box that stays local](assets/illustrations/validation-environments.png)
+
+*Same suite, two doors; the corpus never leaves home.*
+
 ## Frontend validation
 
 Mirrored contract: source-safe node suites (44 files collected,

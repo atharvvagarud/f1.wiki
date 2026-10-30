@@ -44,6 +44,10 @@ partitions (`season=<YYYY>/`): raw entities, the derived
 `race_driver_labels`. Telemetry was evaluated and deliberately deferred
 from the canonical dataset (ADR-0001); that entity stays inactive.
 
+![Messy raw timing slips cranked through a validation press into a neat stack of race-state cards](assets/illustrations/race-data-to-state.png)
+
+*Raw timing in, validated canonical state out.*
+
 ## Contracts and reproducibility
 
 - Availability classes (`PRE_RACE` … `LABEL_ONLY`) are machine-readable

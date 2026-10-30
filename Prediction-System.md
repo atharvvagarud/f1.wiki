@@ -17,6 +17,10 @@ science lives in [[Model Lab & Evaluation|Model-Lab-and-Evaluation]].
 Readiness, observability, and schema contracts wrap the path; the model
 artifact's SHA is pinned and verified in CI.
 
+![Three panels for laps 1, 2 and 3, each stamping a fresh snapshot of separate per-driver gauges with moving needles](assets/illustrations/lap-prediction.png)
+
+*Every lap issues a fresh snapshot; every driver stays independent.*
+
 ## Inputs and outputs
 
 - **Inputs**: exact anchors only. State reconstruction, feature
