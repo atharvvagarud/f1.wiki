@@ -26,9 +26,9 @@ was warranted and concluded it was not — the frozen engine stands as
 validated, with the unneeded extension explicitly skipped rather than
 half-built.
 
-![A walker on a solid baseline path lightly holding a dashed hypothetical intervention branch marked modeled](assets/illustrations/counterfactual-comparison.png)
+![A solid observed-history trunk rising to state T, then splitting into dashed baseline and intervention branches held side by side for comparison](assets/illustrations/counterfactual-comparison.png)
 
-*The baseline is fact; the branch is modeling.*
+*Observed history up to T is solid; baseline and intervention continuations after T are both modeled, then compared.*
 
 ## Interpretation (read carefully)
 

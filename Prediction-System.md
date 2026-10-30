@@ -17,9 +17,9 @@ science lives in [[Model Lab & Evaluation|Model-Lab-and-Evaluation]].
 Readiness, observability, and schema contracts wrap the path; the model
 artifact's SHA is pinned and verified in CI.
 
-![Three panels for laps 1, 2 and 3, each stamping a fresh snapshot of separate per-driver gauges with moving needles](assets/illustrations/lap-prediction.png)
+![Three panels for laps 1, 2, and 3, each stamping a fresh snapshot of separate per-driver gauges labeled Driver A, B, and C, advancing on new race information](assets/illustrations/lap-prediction.png)
 
-*Every lap issues a fresh snapshot; every driver stays independent.*
+*Each lap re-issues independent per-driver winner probabilities from the latest race state.*
 
 ## Inputs and outputs
 

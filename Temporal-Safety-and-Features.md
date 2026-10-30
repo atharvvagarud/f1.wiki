@@ -31,7 +31,7 @@ excluded; only laps completed at or before T are visible.
 
 ![A gate at lap T on a race timeline: past information flows through as allowed while future information piles up blocked](assets/illustrations/temporal-safety.png)
 
-*At lap T, the past passes the gate; the future never does.*
+*A prediction at lap T may use information known by T, while later race events remain unavailable.*
 
 ## Features and registry
 

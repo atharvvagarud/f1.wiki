@@ -39,9 +39,9 @@ primary; Top-k summaries are reported alongside, never alone.
 - Selection followed frozen verdicts per stage; the serving champion was
   never promoted on vibes.
 
-![Two unlabeled model boxes weighed on balance scales over one shared tray of identical frozen test folds, keeping one champion](assets/illustrations/model-comparison.png)
+![Three candidate models flowing through the same frozen splits and metrics checkpoint into a compare station that retains one box on evidence](assets/illustrations/model-comparison.png)
 
-*Identical frozen conditions decide one champion.*
+*Candidate models run through the same frozen splits and metrics, so the retained model is chosen on evidence.*
 
 ## The frozen champion
 

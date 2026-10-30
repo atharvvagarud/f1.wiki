@@ -52,7 +52,7 @@ Replay draws a hard line it never blurs:
 
 ![A scrubber cart riding a solid recorded circuit loop while its rider points at tinted blue model-overlay panels](assets/illustrations/historical-replay.png)
 
-*Solid track, recorded; tinted panels, derived — never mixed.*
+*The recorded race is fact; scrubbing to lap T reconstructs its state while model outputs stay in separate overlays.*
 
 ## Role in validation and analysis
 
