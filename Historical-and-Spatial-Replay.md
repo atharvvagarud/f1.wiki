@@ -1,0 +1,65 @@
+# Historical & Spatial Replay
+
+Replay lets a user step through any served historical race and inspect
+the exact factual state — plus the frozen model's cached prediction —
+at every checkpoint. It is deterministic history navigation, not
+simulation: no Monte Carlo, no strategy, no what-if.
+
+## Historical replay
+
+Select a 2018–2024 race, load its canonical timeline, and navigate
+chronologically (first/previous/next/last/jump/play/pause, 0.5x–8x).
+At each of 9,644 exact checkpoints across 149 races, replay serves:
+
+- the exact factual `RaceState` (roster plus observations at or
+  before T — never nearest-state substitution, rounding, forward-fill,
+  or interpolation presented as inference);
+- the frozen winner probabilities precomputed offline for that
+  checkpoint, read back read-only.
+
+Factual replay is cheap and always available; predictions ride along
+from the cache. Strict historical temporal semantics hold at every
+layer, and a dedicated adversarial suite found no leakage.
+
+## Probability timeline
+
+Alongside frame-by-frame navigation, replay exposes the cached
+prediction timeline: how the frozen model's snapshot evolved checkpoint
+by checkpoint over a race. Like everything in replay, it reads frozen
+outputs — it never re-derives or smooths them.
+
+## Spatial track replay
+
+Phase 12 added causal spatial replay to the frozen replay product:
+telemetry-derived circuit and pit geometry, a causal resolver emitting
+driver positions from the latest observation at or before replay time
+only, a frame-index-bound API, and an SVG renderer synchronized to the
+same replay clock — plus historical race-status context from the same
+frame. Cross-checked against an independent external circuit source.
+Explicitly out of scope: sector polygons, trails, marker selection,
+and any prediction or strategy change — spatial replay visualizes
+recorded and reconstructed positions; it invents none.
+
+## Facts vs derived intelligence
+
+Replay draws a hard line it never blurs:
+
+- **Recorded facts** — canonical timeline rows, race control events,
+  observed positions: what happened.
+- **Reconstructed/model-derived intelligence** — synchronized frames,
+  cached predictions, timelines: computed views over the facts, each
+  with stated contracts and limitations.
+
+## Role in validation and analysis
+
+Replay is where the platform's claims become inspectable: every
+checkpoint is an auditable (state, prediction) pair, and the timeline
+makes model behavior across a race legible. It feeds [[Monte Carlo Simulation]] anchors and strategy analysis only as factual starting
+points — never as simulated futures.
+
+## Further engineering evidence
+
+- [Phase-5 final report](https://github.com/atharvvagarud/f1/blob/v2-final/docs/PHASE5_FINAL_REPORT.md) — replay subsystem freeze.
+- [Phase-12 final report](https://github.com/atharvvagarud/f1/blob/phase12-spatial-replay/docs/PHASE12_FINAL_REPORT.md) — spatial replay freeze.
+- [Replay workflow diagram](https://github.com/atharvvagarud/f1/blob/v2-final/docs/case-study/diagrams/replay-workflow.md) — pipeline visual.
+- [Technical case study](https://github.com/atharvvagarud/f1/blob/v2-final/docs/case-study/TECHNICAL_CASE_STUDY.md) — replay section.

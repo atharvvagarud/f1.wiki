@@ -41,19 +41,19 @@ against `docs/` and `results/` in the repository.
 - [[Project Overview]]
 - [[Getting Started]]
 - [[Architecture]]
-- Data Platform _(planned)_
-- Temporal Safety & Features _(planned)_
-- Prediction System _(planned)_
-- Model Lab & Evaluation _(planned)_
-- Historical & Spatial Replay _(planned)_
-- Monte Carlo Simulation _(planned)_
-- Strategy Engine _(planned)_
-- What-If & Counterfactuals _(planned)_
-- Consensus, Uncertainty & Explainability _(planned)_
-- API, Frontend & Design _(planned)_
-- Testing, Validation & Performance _(planned)_
-- Deployment & Operations _(planned)_
-- Development History _(planned)_
+- [[Data Platform]]
+- [[Temporal Safety & Features|Temporal-Safety-and-Features]]
+- [[Prediction System]]
+- [[Model Lab & Evaluation|Model-Lab-and-Evaluation]]
+- [[Historical & Spatial Replay|Historical-and-Spatial-Replay]]
+- [[Monte Carlo Simulation]]
+- [[Strategy Engine]]
+- [[What-If & Counterfactuals|What-If-and-Counterfactuals]]
+- [[Consensus, Uncertainty & Explainability|Consensus-Uncertainty-and-Explainability]]
+- [[API, Frontend & Design|API-Frontend-and-Design]]
+- [[Testing, Validation & Performance|Testing-Validation-and-Performance]]
+- [[Deployment & Operations|Deployment-and-Operations]]
+- [[Development History]]
 
 ## Further engineering evidence
 
