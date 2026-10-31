@@ -4,6 +4,29 @@ How the codebase is organized and where things live. Historical phase
 reports describe the same system under its pre-consolidation `v2/`
 namespace; this page describes it as it is.
 
+## Responsibilities
+
+| Component | Owns | Boundary |
+|---|---|---|
+| `raceintel/` | Canonical domain implementation | Imports nothing from `api/`, `ml/`, or `scripts/` |
+| `api/` | HTTP/service boundary, the only FastAPI layer | One-way dependency into `raceintel/` |
+| `frontend/` | Product UI | Renders backend data; never reconstructs science logic |
+| `ml/` | Frozen legacy serving behind legacy routes | Live requirement; never retrain, migrate, or merge |
+| `v2/` | Pickle-compatibility shim, re-exports only | Not removable while the artifact embeds it |
+| `scripts/` | Orchestration, CI gates, benchmarks | New reusable logic belongs in `raceintel/` |
+| `tests/` | Phase suites, freeze and provenance guards | Collection pinned at 5,319 nodes |
+| `results/` | Scientific evidence and generated outputs | Machine-readable record (JSON, ledgers, cards) |
+| `docs/` | Source-coupled docs and versioned record | Engineering record lives here |
+| Data and runtime surfaces | Canonical corpus and deployable bundle | Local-only and ignored; tracked legacy CSVs stay (serving requirement) |
+
+`api/` mounts `/health`, `/ready`, frozen legacy prediction routes, and
+the versioned `/v2/...` public contract (13 routers: core, replay,
+simulation, strategy ×2, explanation ×2, telemetry, spatial,
+counterfactual, consensus, uncertainty). `frontend/` serves 11 routes:
+Predict, Replay, Simulator, Strategy, Models, About, Counterfactuals,
+Consensus, Uncertainty, Spatial, Pit-Wall. Route families are listed on
+[[API, Frontend & Design|API-Frontend-and-Design]].
+
 ## Layers
 
 ```text
@@ -52,39 +75,14 @@ production code unless noted:
 | `raceintel/experiments/` | Feature-set experiments |
 | kernel (`config`, `contracts`, `errors`, …) | Shared contracts, paths, CLI entry point |
 
-## Boundaries that matter
+## Retained compatibility
 
-- **`api/`** is the HTTP/service boundary and the only layer importing
-  FastAPI: `/health`, `/ready`, frozen legacy prediction routes, and the
-  versioned `/v2/...` public contract (13 routers: core, replay,
-  simulation, strategy ×2, explanation ×2, telemetry, spatial,
-  counterfactual, consensus, uncertainty). Dependency direction is
-  one-way: `api/` → `raceintel/`; `raceintel/` imports nothing from
-  `api/`, `ml/`, or `scripts/`.
-- **`frontend/`** is the product UI (11 routes: Predict, Replay,
-  Simulator, Strategy, Models, About, Counterfactuals, Consensus,
-  Uncertainty, Spatial, Pit-Wall). It renders backend data and never
-  reconstructs simulation or race-state logic.
-- **`ml/`** is frozen legacy serving compatibility behind the legacy
-  prediction routes. It is a live requirement, not dead code. Do not retrain,
-  migrate, or merge it.
-- **`v2/`** is a minimal pickle-compatibility shim (re-exports only),
-  kept because the frozen serving artifact embeds a `v2.*` class path.
-  It is not an implementation, and it is not removable while the artifact
-  embeds it (see ADR-0002).
-- **`scripts/`** holds orchestration, CI gates, benchmarks, and frozen
-  historical/research entry points. New reusable domain or science logic
-  belongs in `raceintel/`, not here.
-- **`tests/`** holds the regression contracts (5,319 collected nodes):
-  phase-named suites plus freeze, temporal-safety, and provenance guards.
-- **`results/`** holds scientific evidence and generated research outputs
-  (machine-readable JSON, ledgers, scientific cards).
-- **`docs/`** holds source-coupled documentation plus the versioned
-  engineering and scientific record (reports, freezes, ADRs, provenance).
-- **Data/runtime surfaces**: the canonical corpus (`data/v2/`) and the
-  deployable bundle (`runtime_artifacts/`) are local-only and ignored;
-  tracked legacy CSVs under `data/` stay because the serving path and
-  regression suite require them.
+`ml/` is frozen legacy serving compatibility behind the legacy
+prediction routes. It is a live requirement, not dead code: do not
+retrain, migrate, or merge it. `v2/` is a minimal pickle-compatibility
+shim (re-exports only), kept because the frozen serving artifact embeds
+a `v2.*` class path. It is not an implementation, and it is not
+removable while the artifact embeds it (see ADR-0002).
 
 ## Diagrams and history
 

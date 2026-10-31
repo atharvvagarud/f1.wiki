@@ -6,6 +6,11 @@ Here T is the exact lap-end time of the state being predicted.
 Everything on this page exists to make violating that principle
 structurally impossible rather than merely unlikely.
 
+> [!NOTE]
+> **Definition**
+>
+> **T** is the current point in the race being analysed.
+
 ## Why it matters
 
 A model that glimpses the future produces metrics that look
@@ -59,9 +64,11 @@ firewall. Feature calculators take no label input, verified statically.
 - **Regression**: temporal, parity, and mutation-invariance suites run in
   every validation tier.
 
-Upstream: [[Data Platform]] supplies the clocked canonical states.
-Downstream: [[Prediction System]] serves snapshots of this matrix, and
-[[Model Lab & Evaluation|Model-Lab-and-Evaluation]] depends on the discipline for every metric.
+## Related
+
+- [[Prediction System]]
+- [[Model Lab & Evaluation|Model-Lab-and-Evaluation]]
+- [[Data Platform]]
 
 ## Further engineering evidence
 

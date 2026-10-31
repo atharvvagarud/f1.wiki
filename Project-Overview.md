@@ -78,6 +78,12 @@ Counterfactuals, Consensus, Uncertainty, Spatial, and the Pit-Wall
 workspace. Deployment is deliberately boring: two containers, a validated
 artifact bundle, no database, no queue, no cluster.
 
+## Related
+
+- [[Architecture]]
+- [[Data Platform]]
+- [[Testing, Validation & Performance|Testing-Validation-and-Performance]]
+
 ## Further engineering evidence
 
 - [Technical case study](https://github.com/atharvvagarud/f1/blob/v2-final/docs/case-study/TECHNICAL_CASE_STUDY.md): full system depth.

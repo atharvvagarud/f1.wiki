@@ -6,6 +6,10 @@ explicit objective, with sampling uncertainty. It is decision support
 under modeled assumptions: it compares, never prescribes, and there is
 no optimizer module anywhere.
 
+> [!IMPORTANT]
+> Strategy compares candidate decisions. It does not perform a global
+> strategy search or prescribe one best strategy.
+
 ## Comparison, not prescription
 
 A strategy query fixes a single-driver, single-decision intervention

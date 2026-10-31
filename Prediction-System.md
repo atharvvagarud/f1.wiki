@@ -4,6 +4,13 @@ Lap-by-lap winner prediction: one exact historical race state in, one
 frozen model snapshot out. This page covers the serving path; model
 science lives in [[Model Lab & Evaluation|Model-Lab-and-Evaluation]].
 
+> [!NOTE]
+> **Definition**
+>
+> **Independent binary winner probabilities** are per-driver win
+> estimates: one probability per driver, each computed independently.
+> They do not sum to 1 across the field.
+
 ## How a prediction flows
 
 1. A caller anchors an exact race state (`race_id`, driver, lap, lap-end
@@ -32,6 +39,10 @@ artifact's SHA is pinned and verified in CI.
   into a categorical race-winner distribution. The API states this on
   every response, and the frontend states it on every surface. That is
   the semantics working as specified, not a bug.
+
+> [!CAUTION]
+> Do not renormalize independent per-driver winner probabilities to
+> sum to 100%. They are not a categorical race-winner distribution.
 
 ## Serving boundary
 
@@ -62,6 +73,6 @@ distributions to renormalize.
 
 ## Further engineering evidence
 
-- [Final model card](https://github.com/atharvvagarud/f1/blob/v2-final/docs/MODEL_LAB_FINAL_MODEL_CARD.md): probability semantics, spec.
-- [Technical case study](https://github.com/atharvvagarud/f1/blob/v2-final/docs/case-study/TECHNICAL_CASE_STUDY.md): serving section with mathematics.
-- [Repository README](https://github.com/atharvvagarud/f1/blob/master/README.md): prediction-model summary.
+- `FROZEN` [Final model card](https://github.com/atharvvagarud/f1/blob/v2-final/docs/MODEL_LAB_FINAL_MODEL_CARD.md): probability semantics, spec.
+- `FROZEN` [Technical case study](https://github.com/atharvvagarud/f1/blob/v2-final/docs/case-study/TECHNICAL_CASE_STUDY.md): serving section with mathematics.
+- `CURRENT` [Repository README](https://github.com/atharvvagarud/f1/blob/master/README.md): prediction-model summary.

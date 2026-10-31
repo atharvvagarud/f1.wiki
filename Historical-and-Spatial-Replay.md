@@ -44,9 +44,9 @@ recorded and reconstructed positions; it invents none.
 
 Replay draws a hard line it never blurs:
 
-- **Recorded facts**: canonical timeline rows, race control events,
+- `OBSERVED` **Recorded facts**: canonical timeline rows, race control events,
   observed positions: what happened.
-- **Reconstructed/model-derived intelligence**: synchronized frames,
+- `PREDICTED` **Reconstructed/model-derived intelligence**: synchronized frames,
   cached predictions, timelines: computed views over the facts, each
   with stated contracts and limitations.
 

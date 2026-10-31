@@ -4,7 +4,16 @@ Monte Carlo (MC2) turns a factual race state into thousands of
 stochastic race continuations and aggregates them into outcome
 distributions. It answers "what happens from here across simulated
 futures." A different question from prediction, with different
-semantics and its own evidence record.
+semantics and its own evidence record. MC2 is the name of the Monte
+Carlo engine used throughout the codebase and evidence.
+
+> [!NOTE]
+> **At a glance**
+>
+> - **Answers:** how often do modeled race continuations produce each outcome?
+> - **Input:** one factual race state.
+> - **Output:** conditional outcome frequencies.
+> - **Main limitation:** modeled possibilities, not causal forecasts.
 
 ## How a simulation runs
 
@@ -28,11 +37,18 @@ reproducible.
 
 ## Output interpretation
 
-Simulation outputs are **simulated outcome frequencies under modeled
-assumptions**: not predictions, not forecasts, never causal truth
+Simulation outputs are `SIMULATED` outcome frequencies under modeled
+assumptions: not predictions, not forecasts, never causal truth
 about what would have happened. They are valid for comparing scenarios
 and understanding modeled uncertainty, and invalid for anything the
-deferred dynamics govern.
+deferred dynamics govern. These conditional frequencies describe how
+often each outcome occurred across the sampled continuations, given
+the starting state and the modeled assumptions.
+
+> [!WARNING]
+> The simulator does not model weather, safety cars, reliability,
+> traffic, or compound pace effects. Outputs are invalid for anything
+> these deferred dynamics govern.
 
 ## Scope boundaries
 
@@ -45,6 +61,17 @@ research programme investigated admitting more states, then stopped:
 no causal reconstruction or regime modeling was integrated, and
 eligibility did not change. Unsupported states stay
 unsupported rather than silently degraded.
+
+> [!WARNING]
+> Coverage is partial: 3,678 of 9,644 candidate states are eligible
+> (38.14%). This terminal result did not change eligibility.
+
+| Supported | Not supported |
+|---|---|
+| Free-air pace dynamics | Weather effects |
+| Constructor-shared pace | Safety-car and reliability effects |
+| Mutually exclusive finishing orders per trial | Traffic and compound pace effects |
+| Eligible states only | Ineligible states (unsupported, not approximated) |
 
 ## Performance engineering
 
@@ -61,13 +88,15 @@ contracts, and a frozen checkpoint catalogue mean any historical
 simulation result re-derives exactly. The V3.2 scientific report and
 freeze record preserve the full history.
 
-Related: [[Strategy Engine]] and [[What-If & Counterfactuals|What-If-and-Counterfactuals]] consume
-simulated futures as paired comparisons, never as ground truth.
+## Related
+
+- [[Strategy Engine]]
+- [[What-If & Counterfactuals|What-If-and-Counterfactuals]]
 
 ## Further engineering evidence
 
-- [Phase-6 final report](https://github.com/atharvvagarud/f1/blob/v2-final/docs/PHASE6_FINAL_REPORT.md): simulation engine freeze.
-- [V3.2 final scientific report](https://github.com/atharvvagarud/f1/blob/v3-final/docs/V3_2_FINAL_SCIENTIFIC_REPORT.md): MC2 science freeze.
-- [MC2 performance final](https://github.com/atharvvagarud/f1/blob/v3-final/docs/MC2_PERFORMANCE_ENGINEERING_FINAL.md): parity-preserving speedup.
-- [V3.11 coverage final](https://github.com/atharvvagarud/f1/blob/v3-final/docs/V3_11_MC2_COVERAGE_EXPANSION_FINAL.md): terminal coverage verdict.
-- [Monte Carlo diagram](https://github.com/atharvvagarud/f1/blob/v2-final/docs/case-study/diagrams/monte-carlo.md): pipeline visual.
+- `FROZEN` [Phase-6 final report](https://github.com/atharvvagarud/f1/blob/v2-final/docs/PHASE6_FINAL_REPORT.md): simulation engine freeze.
+- `FROZEN` [V3.2 final scientific report](https://github.com/atharvvagarud/f1/blob/v3-final/docs/V3_2_FINAL_SCIENTIFIC_REPORT.md): MC2 science freeze.
+- `FROZEN` [MC2 performance final](https://github.com/atharvvagarud/f1/blob/v3-final/docs/MC2_PERFORMANCE_ENGINEERING_FINAL.md): parity-preserving speedup.
+- `FROZEN` [V3.11 coverage final](https://github.com/atharvvagarud/f1/blob/v3-final/docs/V3_11_MC2_COVERAGE_EXPANSION_FINAL.md): terminal coverage verdict.
+- `FROZEN` [Monte Carlo diagram](https://github.com/atharvvagarud/f1/blob/v2-final/docs/case-study/diagrams/monte-carlo.md): pipeline visual.
