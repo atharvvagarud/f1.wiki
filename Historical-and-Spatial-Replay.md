@@ -50,9 +50,9 @@ Replay draws a hard line it never blurs:
   cached predictions, timelines: computed views over the facts, each
   with stated contracts and limitations.
 
-![A scrubber cart riding a solid recorded circuit loop while its rider points at tinted blue model-overlay panels](assets/illustrations/historical-replay.png)
+![A recorded-race timeline with start, pit stop, and incident markers, a scrub cursor at lap T revealing a state card, and a separate blue panel with the prediction for that state](assets/illustrations/historical-replay.png)
 
-*The recorded race is fact; scrubbing to lap T reconstructs its state while model outputs stay in separate overlays.*
+*Replay reconstructs a historical race state at a chosen lap and shows the model output associated with that point.*
 
 ## Role in validation and analysis
 

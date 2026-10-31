@@ -22,9 +22,9 @@ state); a 10,000-trial run completes in about 16.5 s on local
 container infrastructure. Deterministic seeds make every run exactly
 reproducible.
 
-![One observed race state fanned into many simulated paths settling into uneven conditional-frequency bars, labeled modeled, not definite](assets/illustrations/monte-carlo-branching.png)
+![One current race state spraying into many simulated continuations that settle into four uneven bars for Driver A, B, and C wins and other drivers](assets/illustrations/monte-carlo-branching.png)
 
-*Monte Carlo starts from one observed race state and samples many modeled continuations; the resulting frequencies describe uncertainty under those assumptions.*
+*Starting from one observed race state, the simulator samples many possible continuations and measures how often different outcomes occur.*
 
 ## Output interpretation
 

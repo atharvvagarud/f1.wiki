@@ -31,9 +31,9 @@ evidence-backed manifest and still run in Tier-3. (Note the counting
 carefully: 1,087 manifest *entries* deselect 1,092 pytest *items*,
 because a few entries cover parametrizations.)
 
-![One source-code box splitting into a small source-safe CI door without the corpus and a tall full-science door with it, each earning its own validation checkmark](assets/illustrations/validation-environments.png)
+![One source-code box splitting into GitHub CI running repository-only tests and full local validation running the complete suite with the research dataset](assets/illustrations/validation-environments.png)
 
-*The same source passes through two doors — source-safe CI without the corpus, and full local validation with it.*
+*GitHub CI validates what can run from a clean checkout, while the full local environment also runs tests that require the research dataset.*
 
 ## Frontend validation
 

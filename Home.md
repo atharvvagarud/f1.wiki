@@ -16,9 +16,9 @@ temporal-leakage safety enforced by construction.
 | Explain | Exact log-odds decomposition of any served prediction |
 | Explore | Counterfactuals, consensus, uncertainty, spatial track replay, pit-wall workspace |
 
-![A live race loop feeding five labeled jars: predict who wins, replay what happened, simulate possible futures, compare which choice, explain why changed](assets/illustrations/platform-overview.png)
+![A current race state branching into five labeled capabilities: predict who is likely to win, replay what happened by this lap, simulate what could happen next, compare how decisions perform, explain why the output changed](assets/illustrations/platform-overview.png)
 
-*A live race state feeds five capabilities — predict, replay, simulate, compare, and explain — each answering a different question.*
+*One race state feeds prediction, replay, simulation, strategy comparison and explanation.*
 
 ## Where to start
 

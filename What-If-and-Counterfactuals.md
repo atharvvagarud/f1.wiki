@@ -26,9 +26,9 @@ was warranted and concluded it was not — the frozen engine stands as
 validated, with the unneeded extension explicitly skipped rather than
 half-built.
 
-![A solid observed-history trunk rising to state T, then splitting into dashed baseline and intervention branches held side by side for comparison](assets/illustrations/counterfactual-comparison.png)
+![A solid recorded-race line to point T splitting into dashed baseline and changed-scenario branches ending in two blank result cards for comparison](assets/illustrations/counterfactual-comparison.png)
 
-*Observed history up to T is solid; baseline and intervention continuations after T are both modeled, then compared.*
+*What-if analysis changes one intervention after an observed race state and compares two modeled continuations.*
 
 ## Interpretation (read carefully)
 

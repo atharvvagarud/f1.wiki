@@ -18,9 +18,9 @@ inconclusive, or uncertainty-unavailable. About one second locally for
 a 100-simulation comparison. Outputs carry no best/recommended/optimal
 labels — by contract, in schemas, responses, and UI copy alike.
 
-![Three named candidate branches — pit now, stay out, pit next lap — leaving one race-state gate while a referee records a paired comparison on a checklist](assets/illustrations/strategy-comparison.png)
+![One race-state gate branching into pit now, stay out, and pit next lap options, with two result cards held side by side for pairwise comparison](assets/illustrations/strategy-comparison.png)
 
-*Candidate strategies branch from the same race state and are compared pairwise under modeled assumptions — comparison, not optimization.*
+*Candidate decisions start from the same race state so their modeled outcomes can be compared fairly.*
 
 ## Two live API families (both intentional)
 
