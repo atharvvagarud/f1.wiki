@@ -50,10 +50,10 @@ artifact's SHA is pinned and verified in CI.
 endpoint, served by the V2 service over `raceintel/` with the frozen
 Model Lab artifact. Alongside it, the retained V1 baseline path
 (checkpoint registries, single-model and majority-vote ensemble
-inference over legacy datasets) still serves the legacy R4 prediction
-route via the prediction service. It is frozen compatibility and a live
-requirement, covered by regression contracts; it is neither obsolete,
-migrated, nor retrained.
+inference over legacy datasets) still serves the legacy prediction
+route (R4 route family) via the prediction service. It is frozen
+compatibility and a live requirement, covered by regression contracts;
+it is neither obsolete, migrated, nor retrained.
 
 ## Prediction vs simulation
 
@@ -69,7 +69,14 @@ schemas, responses, or UI copy.
 The Predict surface (`/`) renders the 20-driver snapshot; Replay
 serves cached snapshots per checkpoint; downstream analysis (strategy,
 counterfactuals, consensus) reads snapshots as inputs, never as
-distributions to renormalize.
+distributions to renormalize. How snapshots are interpreted is covered
+in [[Consensus, Uncertainty & Explainability|Consensus-Uncertainty-and-Explainability]].
+
+## Related
+
+- [[Model Lab & Evaluation|Model-Lab-and-Evaluation]]
+- [[Monte Carlo Simulation]]
+- [[Consensus, Uncertainty & Explainability|Consensus-Uncertainty-and-Explainability]]
 
 ## Further engineering evidence
 

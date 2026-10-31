@@ -38,10 +38,17 @@ stage. Clock: each row carries `state_time_s`, the lap-end session time;
 every predictive-eligible field must be computable from information
 observable at or before it.
 
+> [!NOTE]
+> **Definition**
+>
+> **Race state** is one consistent snapshot of a race at a point in
+> time, built only from information available then. `RaceState` is
+> the code object that carries it.
+
 Canonical entities live under `data/v2/processed/` with per-season
 partitions (`season=<YYYY>/`): raw entities, the derived
-`driver_lap_state` family (D6 → D7 → D9), and physically separated
-`race_driver_labels`. Telemetry was evaluated and deliberately deferred
+`driver_lap_state` family (pipeline stages D6 → D7 → D9), and
+physically separated `race_driver_labels`. Telemetry was evaluated and deliberately deferred
 from the canonical dataset (ADR-0001); that entity stays inactive.
 
 ![Three stages: raw race data with timing, positions, and events; a check-and-align step sorting records by format, order, and known time; and one clean race-state card for lap T](assets/illustrations/race-data-to-state.png)
@@ -70,13 +77,15 @@ A fresh clone contains source and tracked evidence, not the full local
 corpus. That split is architectural, and it is why source CI and full
 science validation are separate tiers.
 
-Downstream: [[Temporal Safety & Features|Temporal-Safety-and-Features]] builds the prediction matrix
-on this platform; [[Model Lab & Evaluation|Model-Lab-and-Evaluation]] and [[Prediction System]]
-consume it.
+## Related
+
+- [[Temporal Safety & Features|Temporal-Safety-and-Features]]
+- [[Prediction System]]
+- [[Model Lab & Evaluation|Model-Lab-and-Evaluation]]
 
 ## Further engineering evidence
 
-- [Data platform README](https://github.com/atharvvagarud/f1/blob/master/data/README.md): current entities, grain, clock, commands.
-- [Data platform architecture](https://github.com/atharvvagarud/f1/blob/v2-final/docs/DATA_PLATFORM_ARCHITECTURE.md): frozen D1–D11 record.
-- [Canonical dataset report](https://github.com/atharvvagarud/f1/blob/v2-final/docs/DATASET_V2_REPORT.md): measured coverage, quality, provenance.
-- [Phase-1 final validation](https://github.com/atharvvagarud/f1/blob/v2-final/docs/PHASE1_FINAL_VALIDATION.md): 44 findings, 0 failed.
+- `CURRENT` [Data platform README](https://github.com/atharvvagarud/f1/blob/master/data/README.md): current entities, grain, clock, commands.
+- `FROZEN` [Data platform architecture](https://github.com/atharvvagarud/f1/blob/v2-final/docs/DATA_PLATFORM_ARCHITECTURE.md): frozen D1–D11 record.
+- `FROZEN` [Canonical dataset report](https://github.com/atharvvagarud/f1/blob/v2-final/docs/DATASET_V2_REPORT.md): measured coverage, quality, provenance.
+- `FROZEN` [Phase-1 final validation](https://github.com/atharvvagarud/f1/blob/v2-final/docs/PHASE1_FINAL_VALIDATION.md): 44 findings, 0 failed.

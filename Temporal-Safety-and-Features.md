@@ -13,7 +13,8 @@ structurally impossible rather than merely unlikely.
 
 ## Why it matters
 
-A model that glimpses the future produces metrics that look
+**Temporal leakage** is any use of information from after T in a
+prediction at T. A model that glimpses the future produces metrics that look
 excellent and mean nothing. Examples: a rival's later lap, a result already
 decided, a label smuggled into a feature. Every evaluation claim in this
 repository stands or falls on temporal discipline, so the discipline is
@@ -72,7 +73,7 @@ firewall. Feature calculators take no label input, verified statically.
 
 ## Further engineering evidence
 
-- [Temporal semantics contract](https://github.com/atharvvagarud/f1/blob/v2-final/docs/PHASE2_TEMPORAL_SEMANTICS.md): the authoritative F1 contract.
-- [Feature registry](https://github.com/atharvvagarud/f1/blob/v2-final/docs/PHASE2_FEATURE_REGISTRY.md): definitions and parity skeleton.
-- [Phase-2 final report](https://github.com/atharvvagarud/f1/blob/v2-final/docs/PHASE2_FINAL_REPORT.md): engine freeze, matrix, leakage evidence.
-- [Leakage + parity audit](https://github.com/atharvvagarud/f1/blob/v2-final/docs/PHASE2_LEAKAGE_PARITY_AUDIT.md): 20-class adversarial record.
+- `FROZEN` [Temporal semantics contract](https://github.com/atharvvagarud/f1/blob/v2-final/docs/PHASE2_TEMPORAL_SEMANTICS.md): the authoritative F1 contract.
+- `FROZEN` [Feature registry](https://github.com/atharvvagarud/f1/blob/v2-final/docs/PHASE2_FEATURE_REGISTRY.md): definitions and parity skeleton.
+- `FROZEN` [Phase-2 final report](https://github.com/atharvvagarud/f1/blob/v2-final/docs/PHASE2_FINAL_REPORT.md): engine freeze, matrix, leakage evidence.
+- `FROZEN` [Leakage + parity audit](https://github.com/atharvvagarud/f1/blob/v2-final/docs/PHASE2_LEAKAGE_PARITY_AUDIT.md): 20-class adversarial record.

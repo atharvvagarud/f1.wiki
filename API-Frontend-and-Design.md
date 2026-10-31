@@ -20,7 +20,7 @@ FastAPI. One composition seam, `register_routers(app)` in
 | Family | Routes |
 |---|---|
 | System | `/health`, `/ready` |
-| Legacy prediction | Frozen `/predict/*` routes (R4 path) |
+| Legacy prediction | Frozen `/predict/*` routes (R4 route family; see [[Prediction System]]) |
 | Core v2 | Races, states, winner snapshots |
 | Replay | Frames, predictions, timelines, telemetry |
 | Simulation | Race simulations |
@@ -52,14 +52,16 @@ cards, inputs, navigation, tables); the root design tokens pin the
 exact palette and type scale. Presentation-only by contract: no UI
 work alters prediction, replay, or simulation semantics.
 
-Related: [[Architecture]] for layer boundaries, [[Prediction System]]
-and [[Monte Carlo Simulation]] for what the API serves,
-[[Testing, Validation & Performance|Testing-Validation-and-Performance]] for the frontend gates
-(node tests, typecheck, lint, production build).
+## Related
+
+- [[Architecture]]
+- [[Prediction System]]
+- [[Monte Carlo Simulation]]
+- [[Testing, Validation & Performance|Testing-Validation-and-Performance]]
 
 ## Further engineering evidence
 
-- [Frontend design system](https://github.com/atharvvagarud/f1/blob/master/docs/FRONTEND_DESIGN_SYSTEM.md): frozen design authority.
-- [Design tokens](https://github.com/atharvvagarud/f1/blob/master/DESIGN.md): palette and type scale.
-- [Frontend README](https://github.com/atharvvagarud/f1/blob/master/frontend/README.md): product UI contract.
-- [Phase-9 final freeze](https://github.com/atharvvagarud/f1/blob/v2-final/docs/PHASE9_FINAL_FREEZE_REPORT.md): Models/About surfaces freeze.
+- `CURRENT` [Frontend design system](https://github.com/atharvvagarud/f1/blob/master/docs/FRONTEND_DESIGN_SYSTEM.md): frozen design authority.
+- `CURRENT` [Design tokens](https://github.com/atharvvagarud/f1/blob/master/DESIGN.md): palette and type scale.
+- `CURRENT` [Frontend README](https://github.com/atharvvagarud/f1/blob/master/frontend/README.md): product UI contract.
+- `FROZEN` [Phase-9 final freeze](https://github.com/atharvvagarud/f1/blob/v2-final/docs/PHASE9_FINAL_FREEZE_REPORT.md): Models/About surfaces freeze.

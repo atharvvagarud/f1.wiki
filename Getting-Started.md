@@ -3,7 +3,7 @@
 Clone, set up, and run F1 Intelligence locally. Behavior is frozen;
 this page covers setup and commands only.
 
-## Prerequisites
+## 1. Prerequisites
 
 - **Python 3.11** (verify it first, since a system `python3` may be a
   non-functional shim or the wrong version).
@@ -14,7 +14,7 @@ this page covers setup and commands only.
   Tier-1. `git clone https://github.com/atharvvagarud/f1.git` fetches
   everything needed.
 
-## Python environment
+## 2. Python environment
 
 ```bash
 python3.11 -m venv .venv && source .venv/bin/activate
@@ -25,7 +25,7 @@ If `PYTHON` is unset, `make` uses `python3`; every Python target starts
 with an interpreter preflight that fails fast on a broken interpreter.
 When unsure, pass `make PYTHON=<venv-python> <target>` explicitly.
 
-## Frontend setup
+## 3. Frontend setup
 
 ```bash
 make install-frontend   # reproducible npm ci (never plain npm install)
@@ -40,7 +40,7 @@ make frontend-dev    # Next.js dev server
 make build           # frontend production build
 ```
 
-## Checks and test suites
+## 4. Checks and test suites
 
 ```bash
 make preflight-source   # tracked-declarations gate (fresh-clone safe)
@@ -54,6 +54,10 @@ source-safe subset on a plain checkout; Tier-3 (`make science`) runs the
 complete suite and needs the canonical local corpus. See
 [[Testing, Validation & Performance|Testing-Validation-and-Performance]] for
 the tier split. A green Tier-1 never implies Tier-3.
+
+> [!CAUTION]
+> Tier-1 and source-safe CI do not imply Tier-3 scientific validation.
+> Each tier answers a different question.
 
 ## Four environments, kept distinct
 
@@ -86,8 +90,13 @@ Docker to work before those local prerequisites exist.
 Deeper runtime and container material belongs to
 [[Deployment & Operations|Deployment-and-Operations]].
 
+## Related
+
+- [[Testing, Validation & Performance|Testing-Validation-and-Performance]]
+- [[Deployment & Operations|Deployment-and-Operations]]
+
 ## Further engineering evidence
 
-- [Development guide](https://github.com/atharvvagarud/f1/blob/master/docs/development/DEVELOPMENT.md): canonical commands and boundaries.
-- [Domain index](https://github.com/atharvvagarud/f1/blob/master/docs/INDEX.md): code/test/evidence map.
-- [Repository README](https://github.com/atharvvagarud/f1/blob/master/README.md): running locally and testing sections.
+- `CURRENT` [Development guide](https://github.com/atharvvagarud/f1/blob/master/docs/development/DEVELOPMENT.md): canonical commands and boundaries.
+- `CURRENT` [Domain index](https://github.com/atharvvagarud/f1/blob/master/docs/INDEX.md): code/test/evidence map.
+- `CURRENT` [Repository README](https://github.com/atharvvagarud/f1/blob/master/README.md): running locally and testing sections.

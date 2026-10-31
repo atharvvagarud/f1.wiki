@@ -59,7 +59,7 @@ production code unless noted:
 | Package | Responsibility |
 |---|---|
 | `raceintel/data/` | Ingestion, Tier-A/Tier-B layers |
-| `raceintel/pipeline/` | D-stage builders (D6–D11) plus schemas |
+| `raceintel/pipeline/` | D-stage builders (pipeline stages D6–D11, see [[Data Platform]]) plus schemas |
 | `raceintel/features/` | Temporal feature engine, registry, matrix build |
 | `raceintel/labels/` | Target construction (label side channel) |
 | `raceintel/race_state/` | RaceState and reconstruction |
@@ -92,9 +92,15 @@ and the two-service deployment. V3 analysis domains hang off the same
 base. Cleanup-history detail is intentionally absent here; the
 post-V3 record lives in repository evidence.
 
+## Related
+
+- [[API, Frontend & Design|API-Frontend-and-Design]]
+- [[Getting Started]]
+- [[Data Platform]]
+
 ## Further engineering evidence
 
-- [Current architecture](https://github.com/atharvvagarud/f1/blob/master/docs/architecture/CURRENT_ARCHITECTURE.md): canonical repo-side map.
-- [Domain index](https://github.com/atharvvagarud/f1/blob/master/docs/INDEX.md): per-domain code/test/evidence pointers.
-- [ADR-0002](https://github.com/atharvvagarud/f1/blob/master/docs/adr/ADR-0002-v2-shim-retention.md): why `v2/` is retained.
-- [V3 programme synthesis](https://github.com/atharvvagarud/f1/blob/v3-final/docs/V3_FINAL_PROGRAMME_SYNTHESIS.md): frozen V3 record.
+- `CURRENT` [Current architecture](https://github.com/atharvvagarud/f1/blob/master/docs/architecture/CURRENT_ARCHITECTURE.md): canonical repo-side map.
+- `CURRENT` [Domain index](https://github.com/atharvvagarud/f1/blob/master/docs/INDEX.md): per-domain code/test/evidence pointers.
+- `CURRENT` [ADR-0002](https://github.com/atharvvagarud/f1/blob/master/docs/adr/ADR-0002-v2-shim-retention.md): why `v2/` is retained.
+- `FROZEN` [V3 programme synthesis](https://github.com/atharvvagarud/f1/blob/v3-final/docs/V3_FINAL_PROGRAMME_SYNTHESIS.md): frozen V3 record.

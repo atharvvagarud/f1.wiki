@@ -31,11 +31,11 @@ outputs. It never re-derives or smooths them.
 ## Spatial track replay
 
 Phase 12 added causal spatial replay to the frozen replay product:
-telemetry-derived circuit and pit geometry, a causal resolver emitting
+telemetry-derived circuit and pit geometry, a resolver emitting
 driver positions from the latest observation at or before replay time
-only, a frame-index-bound API, and an SVG renderer synchronized to the
-same replay clock, plus historical race-status context from the same
-frame. Cross-checked against an independent external circuit source.
+only, an API synchronized to the replay frame, and an SVG renderer
+synchronized to the same replay clock, plus historical race-status
+context from the same frame. Cross-checked against an independent external circuit source.
 Explicitly out of scope: sector polygons, trails, marker selection,
 and any prediction or strategy change. Spatial replay visualizes
 recorded and reconstructed positions; it invents none.
@@ -61,9 +61,15 @@ checkpoint is an auditable (state, prediction) pair, and the timeline
 makes model behavior across a race visible. It feeds [[Monte Carlo Simulation]] anchors and strategy analysis only as factual starting
 points, never as simulated futures.
 
+## Related
+
+- [[Prediction System]]
+- [[Temporal Safety & Features|Temporal-Safety-and-Features]]
+- [[Monte Carlo Simulation]]
+
 ## Further engineering evidence
 
-- [Phase-5 final report](https://github.com/atharvvagarud/f1/blob/v2-final/docs/PHASE5_FINAL_REPORT.md): replay subsystem freeze.
-- [Phase-12 final report](https://github.com/atharvvagarud/f1/blob/phase12-spatial-replay/docs/PHASE12_FINAL_REPORT.md): spatial replay freeze.
-- [Replay workflow diagram](https://github.com/atharvvagarud/f1/blob/v2-final/docs/case-study/diagrams/replay-workflow.md): pipeline visual.
-- [Technical case study](https://github.com/atharvvagarud/f1/blob/v2-final/docs/case-study/TECHNICAL_CASE_STUDY.md): replay section.
+- `FROZEN` [Phase-5 final report](https://github.com/atharvvagarud/f1/blob/v2-final/docs/PHASE5_FINAL_REPORT.md): replay subsystem freeze.
+- `FROZEN` [Phase-12 final report](https://github.com/atharvvagarud/f1/blob/phase12-spatial-replay/docs/PHASE12_FINAL_REPORT.md): spatial replay freeze.
+- `FROZEN` [Replay workflow diagram](https://github.com/atharvvagarud/f1/blob/v2-final/docs/case-study/diagrams/replay-workflow.md): pipeline visual.
+- `FROZEN` [Technical case study](https://github.com/atharvvagarud/f1/blob/v2-final/docs/case-study/TECHNICAL_CASE_STUDY.md): replay section.

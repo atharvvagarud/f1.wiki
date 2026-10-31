@@ -22,14 +22,15 @@ any exact historical race state. Around it the platform layers:
   outcome frequencies answer a different question from winner
   predictions, and the two are never mixed.
 - **Strategy comparison**: baseline vs candidate pit interventions,
-  compared with paired random numbers and bootstrapped uncertainty.
-  The system compares; it never prescribes.
+  compared with paired random numbers ([[Strategy Engine]]) and
+  bootstrapped uncertainty. The system compares; it never prescribes.
 - **What-if and counterfactual analysis**: alternative scenarios explored
   against the same frozen substrate.
 - **Consensus and uncertainty**: model–simulation agreement views and
   sampling-uncertainty presentation.
 - **Explainability**: exact log-odds decomposition of any prediction plus
-  checkpoint-to-checkpoint change explanations. Associational, never causal.
+  checkpoint-to-checkpoint change explanations ([[Consensus, Uncertainty & Explainability|Consensus-Uncertainty-and-Explainability]]).
+  Associational, never causal.
 - **Spatial replay and pit wall**: track-geometry replay and an integrated
   race-intelligence workspace combining telemetry, replay, and strategy.
 - **Evaluation and validation**: a frozen 2025 one-shot holdout (Top-1
@@ -57,9 +58,9 @@ The platform keeps three question types apart:
 
 ## Scientific-integrity principles
 
-- **Temporal safety**: at race time T, only information observable at or
-  before T may be used. Enforced by construction and attacked by a 20-threat
-  adversarial suite.
+- **Temporal safety**: at race time T ([[Temporal Safety & Features|Temporal-Safety-and-Features]]),
+  only information observable at or before T may be used. Enforced by
+  construction and attacked by a 20-threat adversarial suite.
 - **No future-information leakage**: labels live in a side channel;
   development used chronological folds, never random splits.
 - **Reproducibility**: frozen artifacts, pinned collection (5,319 tests),
@@ -86,7 +87,7 @@ artifact bundle, no database, no queue, no cluster.
 
 ## Further engineering evidence
 
-- [Technical case study](https://github.com/atharvvagarud/f1/blob/v2-final/docs/case-study/TECHNICAL_CASE_STUDY.md): full system depth.
-- [V3 programme synthesis](https://github.com/atharvvagarud/f1/blob/v3-final/docs/V3_FINAL_PROGRAMME_SYNTHESIS.md): frozen record of the V3 research programme.
-- [Performance benchmark](https://github.com/atharvvagarud/f1/blob/v2-final/docs/PHASE11_P11_3_FINAL_PERFORMANCE_BENCHMARK.md): latency methodology and numbers.
-- [Repository README](https://github.com/atharvvagarud/f1/blob/master/README.md): key results table.
+- `FROZEN` [Technical case study](https://github.com/atharvvagarud/f1/blob/v2-final/docs/case-study/TECHNICAL_CASE_STUDY.md): full system depth.
+- `FROZEN` [V3 programme synthesis](https://github.com/atharvvagarud/f1/blob/v3-final/docs/V3_FINAL_PROGRAMME_SYNTHESIS.md): frozen record of the V3 research programme.
+- `FROZEN` [Performance benchmark](https://github.com/atharvvagarud/f1/blob/v2-final/docs/PHASE11_P11_3_FINAL_PERFORMANCE_BENCHMARK.md): latency methodology and numbers.
+- `CURRENT` [Repository README](https://github.com/atharvvagarud/f1/blob/master/README.md): key results table.
