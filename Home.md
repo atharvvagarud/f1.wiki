@@ -2,8 +2,8 @@
 
 F1 Intelligence is a frozen, reproducible Formula 1 race-intelligence
 platform: lap-by-lap winner prediction, historical replay, Monte Carlo
-simulation, and strategy comparison over frozen F1 data — with
-temporal-leakage safety enforced by construction.
+simulation, and strategy comparison over frozen F1 data.
+Temporal-leakage safety is enforced by construction.
 
 ## What the platform does
 
@@ -22,10 +22,10 @@ temporal-leakage safety enforced by construction.
 
 ## Where to start
 
-1. [[Project Overview]] — what the system is and why it is built this way.
-2. [[Getting Started]] — clone, set up, and run it locally.
-3. [[Architecture]] — how the codebase is organized and where things live.
-4. Domain pages (below) — one system at a time, each with links to evidence.
+1. [[Project Overview]]: what the system is and why it is built this way.
+2. [[Getting Started]]: clone, set up, and run it locally.
+3. [[Architecture]]: how the codebase is organized and where things live.
+4. Domain pages (below): one system at a time, each with links to evidence.
 
 ## Wiki vs repository docs
 
@@ -34,7 +34,7 @@ system; it is not the record.
 
 **Repository `docs/`** is the versioned engineering and scientific record:
 phase reports, freeze reports and manifests, experiment records, ADRs, and
-provenance. Nothing here replaces it — every Wiki page links back to the
+provenance. Nothing here replaces it. Every Wiki page links back to the
 repository evidence it synthesizes.
 
 Newcomers: learn the system here. Contributors and auditors: verify claims
@@ -61,6 +61,6 @@ against `docs/` and `results/` in the repository.
 
 ## Further engineering evidence
 
-- [Repository README](https://github.com/atharvvagarud/f1/blob/master/README.md) — product, results, running locally.
-- [Technical case study](https://github.com/atharvvagarud/f1/blob/v2-final/docs/case-study/TECHNICAL_CASE_STUDY.md) — full depth with evidence and mathematics.
-- [Domain index](https://github.com/atharvvagarud/f1/blob/master/docs/INDEX.md) — authoritative map of code, tests, evidence, and docs.
+- [Repository README](https://github.com/atharvvagarud/f1/blob/master/README.md): product, results, running locally.
+- [Technical case study](https://github.com/atharvvagarud/f1/blob/v2-final/docs/case-study/TECHNICAL_CASE_STUDY.md): full depth with evidence and mathematics.
+- [Domain index](https://github.com/atharvvagarud/f1/blob/master/docs/INDEX.md): authoritative map of code, tests, evidence, and docs.

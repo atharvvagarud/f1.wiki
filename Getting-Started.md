@@ -5,7 +5,7 @@ this page covers setup and commands only.
 
 ## Prerequisites
 
-- **Python 3.11** (verify it first — a system `python3` may be a
+- **Python 3.11** (verify it first, since a system `python3` may be a
   non-functional shim or the wrong version).
 - **Node 22** for the frontend.
 - **Docker + Compose** for the deployable runtime.
@@ -49,29 +49,28 @@ make science            # full scientific regression (~1 h, corpus required)
 make preflight          # deployable gate: source + bundle + network-off
 ```
 
-Collection is pinned at **5,319** tests. Tier-1 selects the source-safe
-subset (4,232 selected; corpus-dependent nodes deselected) and runs on a
-plain checkout. Tier-3 runs the complete suite with no deselection and
-requires the canonical local corpus; it fails early without it and never
-downloads or generates anything. A green Tier-1 never implies Tier-3 —
-the tiers answer different questions by design.
+Collection is pinned at **5,319** tests. Tier-1 (`make ci`) runs the
+source-safe subset on a plain checkout; Tier-3 (`make science`) runs the
+complete suite and needs the canonical local corpus. See
+[[Testing, Validation & Performance|Testing-Validation-and-Performance]] for
+the tier split. A green Tier-1 never implies Tier-3.
 
 ## Four environments, kept distinct
 
-- **Ordinary source checkout** — what `git clone` gives you: source,
+- **Ordinary source checkout**: what `git clone` gives you: source,
   tests, tracked evidence. Enough for Tier-1 and development.
-- **Source-safe CI** — what GitHub Actions runs: the Tier-1 subset that
+- **Source-safe CI**: what GitHub Actions runs: the Tier-1 subset that
   needs no ignored data.
-- **Full local scientific environment** — a checkout plus the canonical
+- **Full local scientific environment**: a checkout plus the canonical
   ignored corpus (`data/v2/`, caches). Required for Tier-3. The corpus
   cannot ship in git, which is why the tiers exist.
-- **Deployable runtime artifacts** — the validated bundle
-  (`runtime_artifacts/`, 1,939 files) staging frozen model, replay, and
+- **Deployable runtime artifacts**: the validated bundle
+  (`runtime_artifacts/`, 1,939 files) with the frozen model, replay, and
   simulation inputs for Docker. Validate with
   `python scripts/prepare_runtime_artifacts.py --validate`; never commit it.
 
-A fresh clone contains source and tracked evidence — not the ignored
-scientific datasets and not the runtime bundle. Do not expect Tier-3 or
+A fresh clone contains source and tracked evidence, not the ignored
+scientific datasets or the runtime bundle. Do not expect Tier-3 or
 Docker to work before those local prerequisites exist.
 
 ## Repository navigation
@@ -84,11 +83,11 @@ Docker to work before those local prerequisites exist.
 - Scientific and product behavior are frozen; `docs/` holds the
   engineering record and provenance behind every subsystem.
 
-Deeper runtime and container material belongs to the
-Deployment & Operations page (planned).
+Deeper runtime and container material belongs to
+[[Deployment & Operations|Deployment-and-Operations]].
 
 ## Further engineering evidence
 
-- [Development guide](https://github.com/atharvvagarud/f1/blob/master/docs/development/DEVELOPMENT.md) — canonical commands and boundaries.
-- [Domain index](https://github.com/atharvvagarud/f1/blob/master/docs/INDEX.md) — code/test/evidence map.
-- [Repository README](https://github.com/atharvvagarud/f1/blob/master/README.md) — running locally and testing sections.
+- [Development guide](https://github.com/atharvvagarud/f1/blob/master/docs/development/DEVELOPMENT.md): canonical commands and boundaries.
+- [Domain index](https://github.com/atharvvagarud/f1/blob/master/docs/INDEX.md): code/test/evidence map.
+- [Repository README](https://github.com/atharvvagarud/f1/blob/master/README.md): running locally and testing sections.

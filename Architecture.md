@@ -66,12 +66,12 @@ production code unless noted:
   Uncertainty, Spatial, Pit-Wall). It renders backend data and never
   reconstructs simulation or race-state logic.
 - **`ml/`** is frozen legacy serving compatibility behind the legacy
-  prediction routes — live requirement, not dead code. Do not retrain,
+  prediction routes. It is a live requirement, not dead code. Do not retrain,
   migrate, or merge it.
 - **`v2/`** is a minimal pickle-compatibility shim (re-exports only),
   kept because the frozen serving artifact embeds a `v2.*` class path.
-  Not an implementation, not removable while the artifact embeds it
-  (see ADR-0002).
+  It is not an implementation, and it is not removable while the artifact
+  embeds it (see ADR-0002).
 - **`scripts/`** holds orchestration, CI gates, benchmarks, and frozen
   historical/research entry points. New reusable domain or science logic
   belongs in `raceintel/`, not here.
@@ -91,12 +91,12 @@ production code unless noted:
 The [system architecture diagram](https://github.com/atharvvagarud/f1/blob/v3-final/docs/case-study/diagrams/architecture.md)
 (Mermaid source, rendered on GitHub) shows the frozen v2 scientific flow
 and the two-service deployment. V3 analysis domains hang off the same
-substrate. Cleanup-history detail is intentionally absent here; the
+base. Cleanup-history detail is intentionally absent here; the
 post-V3 record lives in repository evidence.
 
 ## Further engineering evidence
 
-- [Current architecture](https://github.com/atharvvagarud/f1/blob/master/docs/architecture/CURRENT_ARCHITECTURE.md) — canonical repo-side map.
-- [Domain index](https://github.com/atharvvagarud/f1/blob/master/docs/INDEX.md) — per-domain code/test/evidence pointers.
-- [ADR-0002](https://github.com/atharvvagarud/f1/blob/master/docs/adr/ADR-0002-v2-shim-retention.md) — why `v2/` is retained.
-- [V3 programme synthesis](https://github.com/atharvvagarud/f1/blob/v3-final/docs/V3_FINAL_PROGRAMME_SYNTHESIS.md) — frozen V3 record.
+- [Current architecture](https://github.com/atharvvagarud/f1/blob/master/docs/architecture/CURRENT_ARCHITECTURE.md): canonical repo-side map.
+- [Domain index](https://github.com/atharvvagarud/f1/blob/master/docs/INDEX.md): per-domain code/test/evidence pointers.
+- [ADR-0002](https://github.com/atharvvagarud/f1/blob/master/docs/adr/ADR-0002-v2-shim-retention.md): why `v2/` is retained.
+- [V3 programme synthesis](https://github.com/atharvvagarud/f1/blob/v3-final/docs/V3_FINAL_PROGRAMME_SYNTHESIS.md): frozen V3 record.

@@ -1,8 +1,8 @@
 # Data Platform
 
 The data platform turns raw historical F1 sources into typed, versioned,
-leakage-safe canonical datasets. Everything downstream — features, model,
-replay, simulation — reads these datasets and nothing else.
+leakage-safe canonical datasets. Features, models, replay, and simulation
+read these datasets and nothing else.
 
 ## Purpose
 
@@ -17,7 +17,7 @@ that no consumer can accidentally use information from the future.
 |---|---|
 | FastF1 (pinned) | Rich lap-level timing, tyres, pits, weather, race control, results for 2018–2025 Race sessions |
 | Jolpica / Ergast-compatible API | Historical metadata 1950–2025 (seasons, circuits, drivers, constructors, races, results, standings) |
-| Legacy V1 checkpoint CSVs | Frozen regression baseline only — never a V2 input |
+| Legacy V1 checkpoint CSVs | Frozen regression baseline only: never a V2 input |
 
 Source limitations (2018 sparsity, partial races, stale weather windows)
 are recorded per stage in the dataset report, not smoothed over.
@@ -26,14 +26,14 @@ are recorded per stage in the dataset report, not smoothed over.
 
 Two tiers, one grain:
 
-- **Tier-A (2018–2025)** — 173 championship Race sessions normalized into
+- **Tier-A (2018–2025)**: 173 championship Race sessions normalized into
   typed Parquet: races, results, driver laps, pit stops, stints, weather,
   race control, then enriched into **189,420 canonical driver-lap states**.
-- **Tier-B (1950–2025)** — 76 seasons, 1,149 races, 25,784 result rows of
+- **Tier-B (1950–2025)**: 76 seasons, 1,149 races, 25,784 result rows of
   historical metadata for identity cross-checks and past-only context.
 
-Grain: one row per `(race_id, driver_id, lap_number)` — one driver, one
-race, one observed lap — preserved exactly through every enrichment
+Grain: one row per `(race_id, driver_id, lap_number)`, one driver, one
+race, one observed lap, preserved exactly through every enrichment
 stage. Clock: each row carries `state_time_s`, the lap-end session time;
 every predictive-eligible field must be computable from information
 observable at or before it.
@@ -51,7 +51,7 @@ from the canonical dataset (ADR-0001); that entity stays inactive.
 ## Contracts and reproducibility
 
 - Availability classes (`PRE_RACE` … `LABEL_ONLY`) are machine-readable
-  in `raceintel/contracts.py` and the pipeline schemas — code, not prose.
+  in `raceintel/contracts.py` and the pipeline schemas, as code, not prose.
 - Ingestion is resumable and idempotent; every stage carries manifests,
   coverage counts, integrity checks, and provenance.
 - Labels live in a side channel: feature builders take no label input,
@@ -61,13 +61,13 @@ from the canonical dataset (ADR-0001); that entity stays inactive.
 
 | Surface | Contents | In git? |
 |---|---|---|
-| Raw/source caches | FastF1/Jolpica responses, caches | No — local, ignored |
-| Canonical corpus | `data/v2/` processed Parquet, manifests, reports | No — local, ignored |
-| Tracked legacy inputs | `data/processed/`, `data/interim/` CSVs | Yes — serving-path requirement |
-| Evidence/results | Dataset reports, validation records, manifests | Yes — frozen record |
+| Raw/source caches | FastF1/Jolpica responses, caches | No: local, ignored |
+| Canonical corpus | `data/v2/` processed Parquet, manifests, reports | No: local, ignored |
+| Tracked legacy inputs | `data/processed/`, `data/interim/` CSVs | Yes: serving-path requirement |
+| Evidence/results | Dataset reports, validation records, manifests | Yes: frozen record |
 
-A fresh clone contains source and tracked evidence — not the full local
-corpus. That split is architectural: it is why source CI and full
+A fresh clone contains source and tracked evidence, not the full local
+corpus. That split is architectural, and it is why source CI and full
 science validation are separate tiers.
 
 Downstream: [[Temporal Safety & Features|Temporal-Safety-and-Features]] builds the prediction matrix
@@ -76,7 +76,7 @@ consume it.
 
 ## Further engineering evidence
 
-- [Data platform README](https://github.com/atharvvagarud/f1/blob/master/data/README.md) — current entities, grain, clock, commands.
-- [Data platform architecture](https://github.com/atharvvagarud/f1/blob/v2-final/docs/DATA_PLATFORM_ARCHITECTURE.md) — frozen D1–D11 record.
-- [Canonical dataset report](https://github.com/atharvvagarud/f1/blob/v2-final/docs/DATASET_V2_REPORT.md) — measured coverage, quality, provenance.
-- [Phase-1 final validation](https://github.com/atharvvagarud/f1/blob/v2-final/docs/PHASE1_FINAL_VALIDATION.md) — 44 findings, 0 failed.
+- [Data platform README](https://github.com/atharvvagarud/f1/blob/master/data/README.md): current entities, grain, clock, commands.
+- [Data platform architecture](https://github.com/atharvvagarud/f1/blob/v2-final/docs/DATA_PLATFORM_ARCHITECTURE.md): frozen D1–D11 record.
+- [Canonical dataset report](https://github.com/atharvvagarud/f1/blob/v2-final/docs/DATASET_V2_REPORT.md): measured coverage, quality, provenance.
+- [Phase-1 final validation](https://github.com/atharvvagarud/f1/blob/v2-final/docs/PHASE1_FINAL_VALIDATION.md): 44 findings, 0 failed.

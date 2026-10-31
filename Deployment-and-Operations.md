@@ -2,7 +2,7 @@
 
 How the frozen system ships and runs: a validated artifact bundle
 baked into two boring containers. No database, no queue, no
-orchestrator — none was needed, so none exists.
+orchestrator. None was needed, so none exists.
 
 The diagram below shows the path from repository to running application.
 
@@ -21,8 +21,8 @@ The deployable runtime is source **plus** the validated bundle:
   plus network-off operation.
 
 GitHub Actions intentionally validates only the ordinary source
-contract (Tier-1 + frontend). Heavy deployable validation — bundle,
-images, Compose smoke — runs locally, never in CI, because no
+contract (Tier-1 + frontend). Heavy deployable validation (bundle,
+images, Compose smoke) runs locally, never in CI, because no
 CI-accessible bundle distribution exists. A fake workflow would be
 worse than none.
 
@@ -39,13 +39,13 @@ never committed.
 
 ## Packaging
 
-- **Backend image** — Python 3.11, non-root, read-only, network
+- **Backend image**: Python 3.11, non-root, read-only, network
   ingestion off; serves :8000. The frozen serving joblib (SHA-pinned,
   verified in CI and at container build) deserializes through the
   existing safe path.
-- **Frontend image** — Node 22 production build served on :3000;
+- **Frontend image**: Node 22 production build served on :3000;
   `NEXT_PUBLIC_API_BASE` is required build-time config.
-- **Compose** — exactly two services, no volumes: images carry baked
+- **Compose**: exactly two services, no volumes: images carry baked
   artifacts, so up/down validates the real bundle rather than host
   leakage.
 
@@ -56,7 +56,7 @@ install runs, not README prose.
 
 Every deployable claim is checkable: serving-model SHA, readiness
 gate (6/6), endpoint and workflow smoke, Compose validation record.
-Boundaries hold in production as in development — 2025 stays
+Boundaries hold in production as in development: 2025 stays
 unserved, telemetry stays out of the canonical path, and the
 compatibility shims (`ml/`, `v2/`) ship because live paths require
 them.
@@ -66,7 +66,7 @@ Related: [[Testing, Validation & Performance|Testing-Validation-and-Performance]
 
 ## Further engineering evidence
 
-- [Runtime artifact contract](https://github.com/atharvvagarud/f1/blob/v2-final/docs/PHASE10_P10_1A_RUNTIME_ARTIFACT_CONTRACT.md) — packaging contract.
-- [Runtime bootstrap contract](https://github.com/atharvvagarud/f1/blob/v2-final/docs/PHASE10_P10_1B_RUNTIME_BOOTSTRAP_CONTRACT.md) — version contracts.
-- [Compose validation](https://github.com/atharvvagarud/f1/blob/v2-final/docs/PHASE10_P10_1E_COMPOSE_RUNTIME_VALIDATION.md) — two-service proof.
-- [CI design](https://github.com/atharvvagarud/f1/blob/v2-final/docs/PHASE10_P10_2_CONTINUOUS_INTEGRATION.md) — why CI stays source-only.
+- [Runtime artifact contract](https://github.com/atharvvagarud/f1/blob/v2-final/docs/PHASE10_P10_1A_RUNTIME_ARTIFACT_CONTRACT.md): packaging contract.
+- [Runtime bootstrap contract](https://github.com/atharvvagarud/f1/blob/v2-final/docs/PHASE10_P10_1B_RUNTIME_BOOTSTRAP_CONTRACT.md): version contracts.
+- [Compose validation](https://github.com/atharvvagarud/f1/blob/v2-final/docs/PHASE10_P10_1E_COMPOSE_RUNTIME_VALIDATION.md): two-service proof.
+- [CI design](https://github.com/atharvvagarud/f1/blob/v2-final/docs/PHASE10_P10_2_CONTINUOUS_INTEGRATION.md): why CI stays source-only.

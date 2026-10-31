@@ -2,7 +2,7 @@
 
 The product surface: a versioned HTTP API composing domain services,
 and a Next.js UI rendering backend data under a strict design system.
-Neither layer reconstructs race intelligence — both present what the
+Neither layer reconstructs race intelligence. Both present what the
 backend serves, with the same semantics notes attached.
 
 The flow below follows one interaction from the user through the layers and back.
@@ -30,7 +30,7 @@ FastAPI. One composition seam, `register_routers(app)` in
 
 Structure per domain is routes → service → schemas over `raceintel/`;
 dependency direction is one-way into the science packages. This page
-is a map, not a reference — endpoint details live in code and schemas.
+is a map, not a reference. Endpoint details live in code and schemas.
 
 ## Frontend responsibility
 
@@ -45,7 +45,7 @@ than softening them.
 ## Design system
 
 One named direction governs all product UI: **brutalist motorsport
-telemetry** — a dense race-control terminal, structural and factual,
+telemetry**: a dense race-control terminal, structural and factual,
 readable under pressure. The frozen design system specifies colors,
 typography, layout, elevation, shapes, and components (buttons, chips,
 cards, inputs, navigation, tables); the root design tokens pin the
@@ -59,7 +59,7 @@ and [[Monte Carlo Simulation]] for what the API serves,
 
 ## Further engineering evidence
 
-- [Frontend design system](https://github.com/atharvvagarud/f1/blob/master/docs/FRONTEND_DESIGN_SYSTEM.md) — frozen design authority.
-- [Design tokens](https://github.com/atharvvagarud/f1/blob/master/DESIGN.md) — palette and type scale.
-- [Frontend README](https://github.com/atharvvagarud/f1/blob/master/frontend/README.md) — product UI contract.
-- [Phase-9 final freeze](https://github.com/atharvvagarud/f1/blob/v2-final/docs/PHASE9_FINAL_FREEZE_REPORT.md) — Models/About surfaces freeze.
+- [Frontend design system](https://github.com/atharvvagarud/f1/blob/master/docs/FRONTEND_DESIGN_SYSTEM.md): frozen design authority.
+- [Design tokens](https://github.com/atharvvagarud/f1/blob/master/DESIGN.md): palette and type scale.
+- [Frontend README](https://github.com/atharvvagarud/f1/blob/master/frontend/README.md): product UI contract.
+- [Phase-9 final freeze](https://github.com/atharvvagarud/f1/blob/v2-final/docs/PHASE9_FINAL_FREEZE_REPORT.md): Models/About surfaces freeze.
