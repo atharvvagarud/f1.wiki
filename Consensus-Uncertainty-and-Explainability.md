@@ -5,6 +5,12 @@ output?" — each with measured answers and stated boundaries. The
 standing principle: explanation layers explain structured outputs;
 they never invent race intelligence, and nothing here is causal.
 
+The diagram below shows the three checks a result passes before it is explained.
+
+![Model outputs entering three check cards — two-path agreement, count precision with simulator sensitivity marked not established, and log-odds factors — flowing into one structured explanation](assets/illustrations/uncertainty-explainability.png)
+
+*The system reports uncertainty and explanatory factors from structured model outputs rather than inventing new race facts.*
+
 ## Consensus and disagreement (V3.8)
 
 Model × simulation consensus compares the frozen winner model's

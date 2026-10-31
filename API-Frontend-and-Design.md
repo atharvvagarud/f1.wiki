@@ -5,6 +5,12 @@ and a Next.js UI rendering backend data under a strict design system.
 Neither layer reconstructs race intelligence — both present what the
 backend serves, with the same semantics notes attached.
 
+The flow below follows one interaction from the user through the layers and back.
+
+![Five numbered steps carrying a request down from user to structured result, with a single return arrow showing the interface presenting the result back up](assets/illustrations/api-frontend-flow.png)
+
+*The frontend requests race intelligence through the API and renders the structured result returned by the backend.*
+
 ## API responsibility
 
 `api/` is the HTTP/service boundary and the only layer importing

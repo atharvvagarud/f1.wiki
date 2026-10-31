@@ -37,6 +37,12 @@ any exact historical race state. Around it the platform layers:
   limitations. 2025 is evaluated but never served: every 2025 serving path
   returns `unknown_race`.
 
+The map below shows how these systems connect through one shared substrate.
+
+![Race data, race state, and prediction boxes on a spine, with five bubbles below — replay past races, simulate futures, compare strategies, test what-ifs, explain outputs — all reading from one shared rail](assets/illustrations/project-system-map.png)
+
+*Race data becomes a temporally safe race state that feeds prediction, replay, simulation, strategy analysis and explanation.*
+
 ## Predictive, simulative, analytical
 
 The platform keeps three question types apart:

@@ -4,6 +4,12 @@ How the frozen system ships and runs: a validated artifact bundle
 baked into two boring containers. No database, no queue, no
 orchestrator — none was needed, so none exists.
 
+The diagram below shows the path from repository to running application.
+
+![Source repository through build, validated bundle, and backend plus frontend containers to a running application, with the local research dataset in a detached crate](assets/illustrations/deployment-runtime-flow.png)
+
+*The deployable runtime packages the application and required runtime artifacts, while the research dataset remains part of the local scientific environment.*
+
 ## Source checkout vs deployable runtime
 
 A source checkout (what `git clone` gives) is not a runnable product.
