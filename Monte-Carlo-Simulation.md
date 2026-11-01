@@ -35,6 +35,10 @@ reproducible.
 
 *Starting from one observed race state, the simulator samples many possible continuations and measures how often different outcomes occur.*
 
+[Open the interactive Monte Carlo explainer](https://atharvvagarud.github.io/f1-explainers/monte-carlo-futures-drum.html)
+
+An illustrative toy simulator, not F1 Intelligence output, showing why more simulated futures produce steadier outcome shares.
+
 ## Output interpretation
 
 Simulation outputs are `SIMULATED` outcome frequencies under modeled
